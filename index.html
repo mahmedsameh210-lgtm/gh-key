@@ -9,6 +9,8 @@
     <meta name="apple-mobile-web-app-title" content="GHOBASHY KeyGen">
     <meta name="theme-color" content="#0f172a">
     <title>GHOBASHY KeyGen Pro</title>
+       <link rel="manifest" href="./manifest.json">
+
     <style>
         * {
             box-sizing: border-box;
@@ -645,6 +647,8 @@
                 });
             }
         });
+           if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
+
     </script>
 </body>
 </html>
