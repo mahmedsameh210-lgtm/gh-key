@@ -224,16 +224,18 @@
                 </div>
             </div>
 
-            <label>4. اختر باقة عدد الموظفين:</label>
-            <div class="tiers-grid">
-                <button type="button" class="tier-btn" data-emps="300">👥 300 موظف</button>
-                <button type="button" class="tier-btn" data-emps="500">👥 500 موظف</button>
-                <button type="button" class="tier-btn" data-emps="700">👥 700 موظف</button>
-                <button type="button" class="tier-btn" data-emps="1000">🏢 1000 موظف</button>
-                <button type="button" class="tier-btn active" style="grid-column: span 2;" data-emps="0">♾️ باقة مفتوحة (Unlimited)</button>
-            </div>
+        <label>4. اختر باقة عدد الموظفين:</label>
+        <div class="tiers-grid">
+            <button type="button" class="tier-btn" data-emps="300">👥 300 موظف</button>
+            <button type="button" class="tier-btn" data-emps="500">👥 500 موظف</button>
+            <button type="button" class="tier-btn" data-emps="700">👥 700 موظف</button>
+            <button type="button" class="tier-btn" data-emps="1000">🏢 1000 موظف</button>
+            <button type="button" class="tier-btn active" style="grid-column: span 2;" data-emps="0">♾️ باقة مفتوحة (Unlimited)</button>
+        </div>
+        <input type="number" id="customEmpsInput" min="1" max="100000" placeholder="أو اكتب عدد موظفين مخصص هنا (مثال: 150 أو 1500 موظف)...">
 
-            <label>5. اختر مدة الاشتراك:</label>
+        <label>5. اختر مدة الاشتراك:</label>
+
             <div class="plans-grid">
                 <button type="button" class="plan-btn active" data-type="lifetime" data-days="0">👑 دائم مدى الحياة</button>
                 <button type="button" class="plan-btn" data-type="timed" data-days="365">📅 سنوي (365 يوم)</button>
@@ -308,8 +310,21 @@
                 for (var j = 0; j < tierBtns.length; j++) tierBtns[j].classList.remove("active");
                 this.classList.add("active");
                 selectedMaxEmps = parseInt(this.getAttribute("data-emps"), 10) || 0;
+                document.getElementById("customEmpsInput").value = "";
             });
         }
+
+        document.getElementById("customEmpsInput").addEventListener("input", function() {
+            var val = parseInt(this.value, 10);
+            for (var j = 0; j < tierBtns.length; j++) tierBtns[j].classList.remove("active");
+            if (!isNaN(val) && val > 0) {
+                selectedMaxEmps = val;
+            } else {
+                selectedMaxEmps = 0;
+                tierBtns[4].classList.add("active");
+            }
+        });
+
 
         var planBtns = document.querySelectorAll(".plan-btn");
         for (var i = 0; i < planBtns.length; i++) {
